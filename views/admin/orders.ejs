@@ -1,0 +1,92 @@
+<% layout('../layout') -%>
+
+    <section class="section admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="page-title">Manage Orders</h1>
+                <div class="admin-nav">
+                    <a href="/admin" class="admin-nav-link"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                    <a href="/admin/products" class="admin-nav-link"><i class="fas fa-box"></i> Products</a>
+                    <a href="/admin/orders" class="admin-nav-link active"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a href="/admin/custom-orders" class="admin-nav-link"><i class="fas fa-paint-brush"></i> Custom
+                        Orders</a>
+                </div>
+            </div>
+
+            <% if (orders.length===0) { %>
+                <div class="empty-state">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>No orders yet</h3>
+                </div>
+                <% } else { %>
+                    <div class="orders-admin-list">
+                        <% orders.forEach(order=> { %>
+                            <div class="admin-card order-admin-card">
+                                <div class="order-admin-header">
+                                    <div>
+                                        <strong>Order #<%= order.id %></strong>
+                                        <span class="text-muted"> — <%= order.user_name %> (<%= order.user_email %>
+                                                    )</span>
+                                    </div>
+                                    <div class="order-admin-meta">
+                                        <span>
+                                            <%= new Date(order.created_at).toLocaleDateString('en-IN', { year: 'numeric'
+                                                , month: 'short' , day: 'numeric' }) %>
+                                        </span>
+                                        <span class="order-status status-<%= order.status %>">
+                                            <%= order.status %>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="order-admin-details">
+                                    <div class="order-admin-items">
+                                        <% order.items.forEach(item=> { %>
+                                            <span class="order-admin-item">
+                                                <%= item.product_name %> × <%= item.quantity %> — ₹<%= (item.price *
+                                                            item.quantity).toLocaleString() %>
+                                            </span>
+                                            <% }) %>
+                                    </div>
+                                    <div class="order-admin-shipping">
+                                        <p><i class="fas fa-user"></i>
+                                            <%= order.shipping_name %>
+                                        </p>
+                                        <p><i class="fas fa-map-marker-alt"></i>
+                                            <%= order.shipping_address %>, <%= order.shipping_city %>
+                                        </p>
+                                        <p><i class="fas fa-phone"></i>
+                                            <%= order.shipping_phone %>
+                                        </p>
+                                        <% if (order.notes) { %>
+                                            <p><i class="fas fa-sticky-note"></i>
+                                                <%= order.notes %>
+                                            </p>
+                                            <% } %>
+                                    </div>
+                                </div>
+                                <div class="order-admin-footer">
+                                    <span class="order-total">Total: <strong>₹<%= order.total.toLocaleString() %>
+                                                </strong></span>
+                                    <form action="/admin/orders/status/<%= order.id %>" method="POST"
+                                        class="status-form">
+                                        <select name="status" class="form-input form-input-sm">
+                                            <option value="pending" <%=order.status==='pending' ? 'selected' : '' %>
+                                                >Pending</option>
+                                            <option value="confirmed" <%=order.status==='confirmed' ? 'selected' : '' %>
+                                                >Confirmed</option>
+                                            <option value="shipped" <%=order.status==='shipped' ? 'selected' : '' %>
+                                                >Shipped</option>
+                                            <option value="delivered" <%=order.status==='delivered' ? 'selected' : '' %>
+                                                >Delivered</option>
+                                            <option value="cancelled" <%=order.status==='cancelled' ? 'selected' : '' %>
+                                                >Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+        </div>
+    </section>

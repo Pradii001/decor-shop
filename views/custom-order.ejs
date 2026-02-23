@@ -1,0 +1,134 @@
+<% layout('layout') -%>
+
+    <section class="section page-header">
+        <div class="container">
+            <span class="section-badge">Bespoke Service</span>
+            <h1 class="page-title">Custom Decoration Order</h1>
+            <p class="page-subtitle">Tell us your vision and we'll bring it to life. Our expert artisans create
+                personalized decoration pieces tailored to your exact specifications.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="custom-order-layout">
+                <div class="custom-order-form-wrap">
+                    <form action="/custom-order" method="POST" enctype="multipart/form-data" class="custom-order-form">
+                        <div class="form-card">
+                            <h3><i class="fas fa-user"></i> Your Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" name="name" required class="form-input"
+                                        value="<%= user ? user.name : '' %>" placeholder="Your name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email *</label>
+                                    <input type="email" name="email" required class="form-input"
+                                        value="<%= user ? user.email : '' %>" placeholder="your@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone *</label>
+                                    <input type="tel" name="phone" required class="form-input"
+                                        placeholder="+91 98765 43210">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-card">
+                            <h3><i class="fas fa-paint-brush"></i> Decoration Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label>Type of Decoration *</label>
+                                    <select name="decoration_type" required class="form-input">
+                                        <option value="">Select type...</option>
+                                        <option value="wall-mural">Wall Mural / Painting</option>
+                                        <option value="centerpiece">Table Centerpiece</option>
+                                        <option value="wall-decor">Custom Wall Decor</option>
+                                        <option value="lighting">Custom Lighting</option>
+                                        <option value="sculpture">Custom Sculpture / Figurine</option>
+                                        <option value="room-makeover">Full Room Makeover</option>
+                                        <option value="event-decor">Event Decoration</option>
+                                        <option value="other">Other (specify below)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Describe Your Vision *</label>
+                                    <textarea name="description" required class="form-input" rows="5"
+                                        placeholder="Tell us about your idea — colors, themes, dimensions, materials, style preferences, where it will be placed, etc."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Budget Range (₹ Min)</label>
+                                    <input type="number" name="budget_min" class="form-input" placeholder="e.g., 2000">
+                                </div>
+                                <div class="form-group">
+                                    <label>Budget Range (₹ Max)</label>
+                                    <input type="number" name="budget_max" class="form-input" placeholder="e.g., 10000">
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Deadline</label>
+                                    <input type="date" name="deadline" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Reference Image (optional)</label>
+                                    <input type="file" name="reference_image" accept="image/*"
+                                        class="form-input file-input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-paper-plane"></i> Submit Custom Order
+                        </button>
+                    </form>
+                </div>
+
+                <aside class="custom-order-info">
+                    <div class="info-card">
+                        <h3>How It Works</h3>
+                        <div class="step-list">
+                            <div class="step-item">
+                                <span class="step-number">1</span>
+                                <div>
+                                    <strong>Submit Your Request</strong>
+                                    <p>Fill out the form with your decoration idea and preferences.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">2</span>
+                                <div>
+                                    <strong>We'll Contact You</strong>
+                                    <p>Our team will reach out within 24 hours to discuss details.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">3</span>
+                                <div>
+                                    <strong>Design & Approval</strong>
+                                    <p>We create a design mockup for your approval before crafting.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">4</span>
+                                <div>
+                                    <strong>Crafted & Delivered</strong>
+                                    <p>Your custom piece is handcrafted and delivered to your doorstep.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card guarantee-card">
+                        <h3>✦ Our Promise</h3>
+                        <ul class="promise-list">
+                            <li><i class="fas fa-check"></i> 100% handcrafted with premium materials</li>
+                            <li><i class="fas fa-check"></i> Free consultation and design</li>
+                            <li><i class="fas fa-check"></i> Unlimited revisions on design</li>
+                            <li><i class="fas fa-check"></i> 30-day satisfaction guarantee</li>
+                            <li><i class="fas fa-check"></i> Free delivery across India</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>

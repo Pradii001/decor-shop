@@ -1,0 +1,120 @@
+<% layout('layout') -%>
+
+    <section class="section admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="page-title">Admin Dashboard</h1>
+                <div class="admin-nav">
+                    <a href="/admin" class="admin-nav-link active"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                    <a href="/admin/products" class="admin-nav-link"><i class="fas fa-box"></i> Products</a>
+                    <a href="/admin/orders" class="admin-nav-link"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a href="/admin/custom-orders" class="admin-nav-link"><i class="fas fa-paint-brush"></i> Custom
+                        Orders</a>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon" style="background: linear-gradient(135deg, #667eea, #764ba2)"><i
+                            class="fas fa-box"></i></div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value">
+                            <%= stats.totalProducts %>
+                        </span>
+                        <span class="stat-card-label">Products</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c)"><i
+                            class="fas fa-shopping-bag"></i></div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value">
+                            <%= stats.totalOrders %>
+                        </span>
+                        <span class="stat-card-label">Orders</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe)"><i
+                            class="fas fa-users"></i></div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value">
+                            <%= stats.totalUsers %>
+                        </span>
+                        <span class="stat-card-label">Customers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7)"><i
+                            class="fas fa-rupee-sign"></i></div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value">₹<%= stats.totalRevenue.toLocaleString() %></span>
+                        <span class="stat-card-label">Revenue</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3>Pending Actions</h3>
+                    </div>
+                    <div class="pending-list">
+                        <div class="pending-item">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>
+                                    <%= stats.pendingOrders %>
+                                </strong> pending orders</span>
+                            <a href="/admin/orders" class="btn btn-sm btn-outline">View</a>
+                        </div>
+                        <div class="pending-item">
+                            <i class="fas fa-paint-brush"></i>
+                            <span><strong>
+                                    <%= stats.customOrders %>
+                                </strong> custom requests</span>
+                            <a href="/admin/custom-orders" class="btn btn-sm btn-outline">View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3>Recent Orders</h3>
+                        <a href="/admin/orders" class="btn btn-sm btn-ghost">View All</a>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% recentOrders.forEach(order=> { %>
+                                    <tr>
+                                        <td><strong>#<%= order.id %></strong></td>
+                                        <td>
+                                            <%= order.user_name %>
+                                        </td>
+                                        <td>₹<%= order.total.toLocaleString() %>
+                                        </td>
+                                        <td><span class="order-status status-<%= order.status %>">
+                                                <%= order.status %>
+                                            </span></td>
+                                    </tr>
+                                    <% }) %>
+                                        <% if (recentOrders.length===0) { %>
+                                            <tr>
+                                                <td colspan="4" class="text-center">No orders yet</td>
+                                            </tr>
+                                            <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

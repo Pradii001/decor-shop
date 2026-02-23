@@ -1,0 +1,141 @@
+<% layout('layout') -%>
+
+    <section class="section page-header">
+        <div class="container">
+            <h1 class="page-title">Our Collection</h1>
+            <p class="page-subtitle">Discover handpicked decoration pieces for every style</p>
+        </div>
+    </section>
+
+    <section class="section products-page">
+        <div class="container">
+            <div class="products-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <div class="filters-header">
+                        <h3><i class="fas fa-sliders-h"></i> Filters</h3>
+                        <button class="filters-close" id="filtersClose"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <form action="/products" method="GET" class="filters-form">
+                        <div class="filter-group">
+                            <label class="filter-label">Search</label>
+                            <div class="search-input-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="text" name="search" placeholder="Search products..."
+                                    value="<%= currentSearch %>" class="filter-input">
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Category</label>
+                            <div class="filter-options">
+                                <label class="filter-radio">
+                                    <input type="radio" name="category" value="" <%=!currentCategory ? 'checked' : ''
+                                        %>>
+                                    <span>All Categories</span>
+                                </label>
+                                <% categories.forEach(cat=> { %>
+                                    <label class="filter-radio">
+                                        <input type="radio" name="category" value="<%= cat.slug %>"
+                                            <%=currentCategory===cat.slug ? 'checked' : '' %>>
+                                        <span>
+                                            <%= cat.icon %>
+                                                <%= cat.name %>
+                                        </span>
+                                    </label>
+                                    <% }) %>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Sort By</label>
+                            <select name="sort" class="filter-select">
+                                <option value="" <%=!currentSort ? 'selected' : '' %>>Featured</option>
+                                <option value="price-low" <%=currentSort==='price-low' ? 'selected' : '' %>>Price: Low
+                                    to High</option>
+                                <option value="price-high" <%=currentSort==='price-high' ? 'selected' : '' %>>Price:
+                                    High to Low</option>
+                                <option value="newest" <%=currentSort==='newest' ? 'selected' : '' %>>Newest First
+                                </option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+                        <a href="/products" class="btn btn-ghost btn-block">Clear All</a>
+                    </form>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="products-main">
+                    <div class="products-toolbar">
+                        <span class="products-count">
+                            <%= products.length %> product<%= products.length !==1 ? 's' : '' %> found
+                        </span>
+                        <button class="btn btn-outline btn-sm filter-toggle" id="filterToggle">
+                            <i class="fas fa-filter"></i> Filters
+                        </button>
+                    </div>
+
+                    <% if (products.length===0) { %>
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>No products found</h3>
+                            <p>Try adjusting your filters or search query</p>
+                            <a href="/products" class="btn btn-primary">View All Products</a>
+                        </div>
+                        <% } else { %>
+                            <div class="products-grid">
+                                <% products.forEach((product, i)=> { %>
+                                    <div class="product-card animate-on-scroll"
+                                        style="animation-delay: <%= i * 0.05 %>s">
+                                        <a href="/products/<%= product.slug %>" class="product-image-wrapper">
+                                            <div class="product-image"
+                                                style="background-image: url('<%= product.image %>')">
+                                                <div class="product-image-placeholder">
+                                                    <i class="fas fa-image"></i>
+                                                </div>
+                                            </div>
+                                            <% if (product.compare_price) { %>
+                                                <span class="product-badge badge-sale">-<%= Math.round((1 -
+                                                        product.price / product.compare_price) * 100) %>%</span>
+                                                <% } %>
+                                                    <% if (product.is_custom) { %>
+                                                        <span class="product-badge badge-custom">Custom</span>
+                                                        <% } %>
+                                                            <% if (product.stock < 5 && product.stock> 0) { %>
+                                                                <span class="product-badge badge-low">Only <%=
+                                                                        product.stock %> left</span>
+                                                                <% } %>
+                                        </a>
+                                        <div class="product-info">
+                                            <span class="product-category">
+                                                <%= product.category_name %>
+                                            </span>
+                                            <a href="/products/<%= product.slug %>" class="product-name">
+                                                <%= product.name %>
+                                            </a>
+                                            <div class="product-price">
+                                                <span class="price-current">₹<%= product.price.toLocaleString() %>
+                                                        </span>
+                                                <% if (product.compare_price) { %>
+                                                    <span class="price-compare">₹<%=
+                                                            product.compare_price.toLocaleString() %></span>
+                                                    <% } %>
+                                            </div>
+                                            <form action="/cart/add" method="POST" class="product-add-form">
+                                                <input type="hidden" name="product_id" value="<%= product.id %>">
+                                                <input type="hidden" name="quantity" value="1">
+                                                <button type="submit" class="btn btn-add-cart">
+                                                    <i class="fas fa-plus"></i> Add to Cart
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                            <% } %>
+                </div>
+            </div>
+        </div>
+    </section>

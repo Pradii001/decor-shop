@@ -1,0 +1,235 @@
+<% layout('layout') -%>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="container hero-content">
+            <span class="hero-badge animate-fade-in">✦ Premium Home Decoration</span>
+            <h1 class="hero-title animate-fade-in-up">Transform Your <br><span class="text-gradient">Living Space</span>
+            </h1>
+            <p class="hero-subtitle animate-fade-in-up delay-1">Discover Sage's curated collection of handcrafted home
+                decoration pieces and bespoke custom design services that bring warmth and elegance to every corner.</p>
+            <div class="hero-actions animate-fade-in-up delay-2">
+                <a href="/products" class="btn btn-primary btn-lg">
+                    <i class="fas fa-shopping-bag"></i> Shop Now
+                </a>
+                <a href="/custom-order" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-paint-brush"></i> Custom Order
+                </a>
+            </div>
+            <div class="hero-stats animate-fade-in-up delay-3">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Products</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">2K+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Custom Projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Collections</span>
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle">Explore our curated collections for every corner of your home</p>
+            </div>
+            <div class="categories-grid">
+                <% categories.forEach((cat, i)=> { %>
+                    <a href="/products?category=<%= cat.slug %>" class="category-card animate-on-scroll"
+                        style="animation-delay: <%= i * 0.1 %>s">
+                        <div class="category-icon">
+                            <%= cat.icon %>
+                        </div>
+                        <h3 class="category-name">
+                            <%= cat.name %>
+                        </h3>
+                        <p class="category-desc">
+                            <%= cat.description %>
+                        </p>
+                        <span class="category-arrow"><i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section featured-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Trending</span>
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Hand-picked favorites from our latest collection</p>
+            </div>
+            <div class="products-grid">
+                <% featured.forEach((product, i)=> { %>
+                    <div class="product-card animate-on-scroll" style="animation-delay: <%= i * 0.08 %>s">
+                        <a href="/products/<%= product.slug %>" class="product-image-wrapper">
+                            <div class="product-image" style="background-image: url('<%= product.image %>')">
+                                <div class="product-image-placeholder">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            </div>
+                            <% if (product.compare_price) { %>
+                                <span class="product-badge badge-sale">-<%= Math.round((1 - product.price /
+                                        product.compare_price) * 100) %>%</span>
+                                <% } %>
+                                    <% if (product.is_custom) { %>
+                                        <span class="product-badge badge-custom">Custom</span>
+                                        <% } %>
+                        </a>
+                        <div class="product-info">
+                            <span class="product-category">
+                                <%= product.category_name %>
+                            </span>
+                            <a href="/products/<%= product.slug %>" class="product-name">
+                                <%= product.name %>
+                            </a>
+                            <div class="product-price">
+                                <span class="price-current">₹<%= product.price.toLocaleString() %></span>
+                                <% if (product.compare_price) { %>
+                                    <span class="price-compare">₹<%= product.compare_price.toLocaleString() %></span>
+                                    <% } %>
+                            </div>
+                            <form action="/cart/add" method="POST" class="product-add-form">
+                                <input type="hidden" name="product_id" value="<%= product.id %>">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-add-cart">
+                                    <i class="fas fa-plus"></i> Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <% }) %>
+            </div>
+            <div class="section-cta">
+                <a href="/products" class="btn btn-outline btn-lg">View All Products <i
+                        class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Decoration Banner -->
+    <section class="section custom-banner">
+        <div class="custom-banner-bg"></div>
+        <div class="container custom-banner-content">
+            <div class="custom-banner-text">
+                <span class="section-badge">Bespoke Service</span>
+                <h2 class="custom-banner-title">Custom Decorations <span class="text-gradient">Made For You</span></h2>
+                <p class="custom-banner-desc">Got a vision for your space? Our expert artisans create personalized
+                    decoration pieces tailored to your exact specifications. From wall murals to custom centerpieces, we
+                    bring your ideas to life.</p>
+                <div class="custom-features">
+                    <div class="custom-feature">
+                        <i class="fas fa-drafting-compass"></i>
+                        <span>Personalized Design</span>
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <span>Handcrafted Quality</span>
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-truck"></i>
+                        <span>Free Delivery</span>
+                    </div>
+                </div>
+                <a href="/custom-order" class="btn btn-primary btn-lg"><i class="fas fa-paint-brush"></i> Start Your
+                    Custom Order</a>
+            </div>
+            <div class="custom-banner-visual">
+                <div class="custom-visual-card">
+                    <div class="visual-step">
+                        <span class="step-num">01</span>
+                        <span class="step-text">Tell us your vision</span>
+                    </div>
+                    <div class="visual-step">
+                        <span class="step-num">02</span>
+                        <span class="step-text">We create a design</span>
+                    </div>
+                    <div class="visual-step">
+                        <span class="step-num">03</span>
+                        <span class="step-text">Handcrafted for you</span>
+                    </div>
+                    <div class="visual-step">
+                        <span class="step-num">04</span>
+                        <span class="step-text">Delivered to your door</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Reviews</span>
+                <h2 class="section-title">What Our Customers Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The custom wall mural they created for our living room is absolutely
+                        breathtaking. The attention to detail is incredible!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div><strong>Priya Sharma</strong><br><span>Mumbai</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll" style="animation-delay: 0.1s">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Beautiful quality products at great prices. The velvet cushion set
+                        completely transformed our bedroom. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div><strong>Rahul Patel</strong><br><span>Delhi</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll" style="animation-delay: 0.2s">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Ordered a custom centerpiece for my dining table and it exceeded all
+                        expectations. The team was very responsive and creative."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div><strong>Anita Desai</strong><br><span>Bangalore</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <h2>Stay Inspired</h2>
+                <p>Subscribe to get the latest trends, exclusive deals, and decoration tips.</p>
+                <form class="newsletter-form"
+                    onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed! ✓'; this.querySelector('input').value=''">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>

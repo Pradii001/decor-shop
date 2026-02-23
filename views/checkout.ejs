@@ -1,0 +1,99 @@
+<% layout('layout') -%>
+
+    <section class="section page-header">
+        <div class="container">
+            <h1 class="page-title">Checkout</h1>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <form action="/checkout" method="POST" class="checkout-layout">
+                <div class="checkout-form">
+                    <div class="form-card">
+                        <h3><i class="fas fa-truck"></i> Shipping Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" name="shipping_name" value="<%= userInfo.name %>" required
+                                    class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" name="shipping_phone" value="<%= userInfo.phone || '' %>" required
+                                    class="form-input">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Shipping Address *</label>
+                                <textarea name="shipping_address" required class="form-input" rows="3"
+                                    placeholder="Full address with pin code"><%= userInfo.address || '' %></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" name="shipping_city" value="<%= userInfo.city || '' %>" required
+                                    class="form-input">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Order Notes (optional)</label>
+                                <textarea name="notes" class="form-input" rows="2"
+                                    placeholder="Any special instructions..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="payment-option selected">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div class="payment-option-content">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <div>
+                                        <strong>Cash on Delivery</strong>
+                                        <span>Pay when you receive your order</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="checkout-items">
+                            <% items.forEach(item=> { %>
+                                <div class="checkout-item">
+                                    <div class="checkout-item-info">
+                                        <span class="checkout-item-name">
+                                            <%= item.name %>
+                                        </span>
+                                        <span class="checkout-item-qty">× <%= item.quantity %></span>
+                                    </div>
+                                    <span class="checkout-item-price">₹<%= (item.price * item.quantity).toLocaleString()
+                                            %></span>
+                                </div>
+                                <% }) %>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>₹<%= total.toLocaleString() %></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span class="text-success">Free</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <span>₹<%= total.toLocaleString() %></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-check-circle"></i> Place Order
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>

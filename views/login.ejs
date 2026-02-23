@@ -1,0 +1,25 @@
+<% layout('layout') -%>
+
+    <section class="auth-section">
+        <div class="auth-card animate-fade-in">
+            <div class="auth-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your DecorShop account</p>
+            </div>
+            <form action="/login" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" name="email" required class="form-input" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" name="password" required class="form-input"
+                        placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="/register">Create one</a></p>
+            </div>
+        </div>
+    </section>

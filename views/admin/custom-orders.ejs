@@ -1,0 +1,93 @@
+<% layout('../layout') -%>
+
+    <section class="section admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="page-title">Custom Orders</h1>
+                <div class="admin-nav">
+                    <a href="/admin" class="admin-nav-link"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                    <a href="/admin/products" class="admin-nav-link"><i class="fas fa-box"></i> Products</a>
+                    <a href="/admin/orders" class="admin-nav-link"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a href="/admin/custom-orders" class="admin-nav-link active"><i class="fas fa-paint-brush"></i>
+                        Custom Orders</a>
+                </div>
+            </div>
+
+            <% if (customOrders.length===0) { %>
+                <div class="empty-state">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>No custom orders yet</h3>
+                </div>
+                <% } else { %>
+                    <div class="orders-admin-list">
+                        <% customOrders.forEach(co=> { %>
+                            <div class="admin-card order-admin-card">
+                                <div class="order-admin-header">
+                                    <div>
+                                        <strong>
+                                            <%= co.name %>
+                                        </strong>
+                                        <span class="text-muted"> — <%= co.email %> | <%= co.phone %></span>
+                                    </div>
+                                    <div class="order-admin-meta">
+                                        <span>
+                                            <%= new Date(co.created_at).toLocaleDateString('en-IN', { year: 'numeric' ,
+                                                month: 'short' , day: 'numeric' }) %>
+                                        </span>
+                                        <span class="order-status status-<%= co.status %>">
+                                            <%= co.status %>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="order-admin-details">
+                                    <div class="custom-order-details">
+                                        <p><strong>Type:</strong>
+                                            <%= co.decoration_type %>
+                                        </p>
+                                        <p><strong>Description:</strong>
+                                            <%= co.description %>
+                                        </p>
+                                        <% if (co.budget_min || co.budget_max) { %>
+                                            <p><strong>Budget:</strong> ₹<%= co.budget_min || '0' %> - ₹<%=
+                                                        co.budget_max || 'flexible' %>
+                                            </p>
+                                            <% } %>
+                                                <% if (co.deadline) { %>
+                                                    <p><strong>Deadline:</strong>
+                                                        <%= co.deadline %>
+                                                    </p>
+                                                    <% } %>
+                                                        <% if (co.reference_image) { %>
+                                                            <p><strong>Reference:</strong> <a
+                                                                    href="<%= co.reference_image %>"
+                                                                    target="_blank">View Image</a></p>
+                                                            <% } %>
+                                    </div>
+                                </div>
+                                <div class="order-admin-footer">
+                                    <form action="/admin/custom-orders/status/<%= co.id %>" method="POST"
+                                        class="status-form">
+                                        <input type="text" name="admin_notes" placeholder="Admin notes..."
+                                            value="<%= co.admin_notes || '' %>" class="form-input form-input-sm"
+                                            style="min-width: 200px">
+                                        <select name="status" class="form-input form-input-sm">
+                                            <option value="pending" <%=co.status==='pending' ? 'selected' : '' %>
+                                                >Pending</option>
+                                            <option value="contacted" <%=co.status==='contacted' ? 'selected' : '' %>
+                                                >Contacted</option>
+                                            <option value="in-progress" <%=co.status==='in-progress' ? 'selected' : ''
+                                                %>>In Progress</option>
+                                            <option value="completed" <%=co.status==='completed' ? 'selected' : '' %>
+                                                >Completed</option>
+                                            <option value="cancelled" <%=co.status==='cancelled' ? 'selected' : '' %>
+                                                >Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+        </div>
+    </section>

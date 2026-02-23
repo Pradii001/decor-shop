@@ -1,0 +1,128 @@
+<% layout('layout') -%>
+
+    <section class="section product-detail-section">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="/">Home</a>
+                <span>/</span>
+                <a href="/products">Products</a>
+                <span>/</span>
+                <a href="/products?category=<%= product.category_slug %>">
+                    <%= product.category_name %>
+                </a>
+                <span>/</span>
+                <span class="breadcrumb-current">
+                    <%= product.name %>
+                </span>
+            </nav>
+
+            <div class="product-detail">
+                <div class="product-detail-image">
+                    <div class="detail-image" style="background-image: url('<%= product.image %>')">
+                        <div class="product-image-placeholder large">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    </div>
+                    <% if (product.compare_price) { %>
+                        <span class="product-badge badge-sale large">-<%= Math.round((1 - product.price /
+                                product.compare_price) * 100) %>% OFF</span>
+                        <% } %>
+                </div>
+
+                <div class="product-detail-info">
+                    <span class="product-category">
+                        <%= product.category_name %>
+                    </span>
+                    <h1 class="detail-title">
+                        <%= product.name %>
+                    </h1>
+
+                    <div class="detail-price">
+                        <span class="price-current large">₹<%= product.price.toLocaleString() %></span>
+                        <% if (product.compare_price) { %>
+                            <span class="price-compare large">₹<%= product.compare_price.toLocaleString() %></span>
+                            <span class="price-savings">You save ₹<%= (product.compare_price -
+                                    product.price).toLocaleString() %></span>
+                            <% } %>
+                    </div>
+
+                    <div class="detail-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-box"></i>
+                            <% if (product.stock> 5) { %>
+                                <span class="in-stock">In Stock</span>
+                                <% } else if (product.stock> 0) { %>
+                                    <span class="low-stock">Only <%= product.stock %> left!</span>
+                                    <% } else { %>
+                                        <span class="out-stock">Out of Stock</span>
+                                        <% } %>
+                        </span>
+                        <span class="meta-item"><i class="fas fa-truck"></i> Free Delivery</span>
+                        <span class="meta-item"><i class="fas fa-undo"></i> 7 Day Returns</span>
+                    </div>
+
+                    <p class="detail-description">
+                        <%= product.description %>
+                    </p>
+
+                    <% if (product.is_custom) { %>
+                        <div class="custom-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <p>This is a custom-made product. Delivery may take 7-15 business days. You can also <a
+                                    href="/custom-order">request a fully custom design</a>.</p>
+                        </div>
+                        <% } %>
+
+                            <form action="/cart/add" method="POST" class="detail-add-form">
+                                <input type="hidden" name="product_id" value="<%= product.id %>">
+                                <div class="quantity-selector">
+                                    <button type="button" class="qty-btn qty-minus" onclick="changeQty(-1)">-</button>
+                                    <input type="number" name="quantity" value="1" min="1" max="<%= product.stock %>"
+                                        id="qtyInput" class="qty-input">
+                                    <button type="button" class="qty-btn qty-plus" onclick="changeQty(1)">+</button>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg btn-block" <%=product.stock===0
+                                    ? 'disabled' : '' %>>
+                                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                                </button>
+                            </form>
+                </div>
+            </div>
+
+            <% if (related.length> 0) { %>
+                <div class="related-products">
+                    <h2 class="section-title">You May Also Like</h2>
+                    <div class="products-grid">
+                        <% related.forEach(rp=> { %>
+                            <div class="product-card">
+                                <a href="/products/<%= rp.slug %>" class="product-image-wrapper">
+                                    <div class="product-image" style="background-image: url('<%= rp.image %>')">
+                                        <div class="product-image-placeholder"><i class="fas fa-image"></i></div>
+                                    </div>
+                                </a>
+                                <div class="product-info">
+                                    <span class="product-category">
+                                        <%= rp.category_name %>
+                                    </span>
+                                    <a href="/products/<%= rp.slug %>" class="product-name">
+                                        <%= rp.name %>
+                                    </a>
+                                    <div class="product-price">
+                                        <span class="price-current">₹<%= rp.price.toLocaleString() %></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                </div>
+                <% } %>
+        </div>
+    </section>
+
+    <script>
+        function changeQty(delta) {
+            const input = document.getElementById('qtyInput');
+            const newVal = Math.max(1, Math.min(parseInt(input.max), parseInt(input.value) + delta));
+            input.value = newVal;
+        }
+    </script>

@@ -1,0 +1,209 @@
+<% layout('../layout') -%>
+
+    <section class="section admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="page-title">Manage Products</h1>
+                <div class="admin-nav">
+                    <a href="/admin" class="admin-nav-link"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                    <a href="/admin/products" class="admin-nav-link active"><i class="fas fa-box"></i> Products</a>
+                    <a href="/admin/orders" class="admin-nav-link"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a href="/admin/custom-orders" class="admin-nav-link"><i class="fas fa-paint-brush"></i> Custom
+                        Orders</a>
+                </div>
+            </div>
+
+            <!-- Add Product Form -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Product</h3>
+                    <button class="btn btn-sm btn-outline"
+                        onclick="document.getElementById('addProductForm').classList.toggle('hidden')">
+                        <i class="fas fa-chevron-down"></i> Toggle
+                    </button>
+                </div>
+                <form action="/admin/products/add" method="POST" enctype="multipart/form-data" id="addProductForm"
+                    class="hidden">
+                    <div class="form-grid admin-form">
+                        <div class="form-group">
+                            <label>Product Name *</label>
+                            <input type="text" name="name" required class="form-input"
+                                placeholder="e.g., Golden Canvas Art">
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select name="category_id" required class="form-input">
+                                <% categories.forEach(cat=> { %>
+                                    <option value="<%= cat.id %>">
+                                        <%= cat.name %>
+                                    </option>
+                                    <% }) %>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₹) *</label>
+                            <input type="number" name="price" required class="form-input" step="0.01"
+                                placeholder="1499">
+                        </div>
+                        <div class="form-group">
+                            <label>Compare Price (₹)</label>
+                            <input type="number" name="compare_price" class="form-input" step="0.01" placeholder="1999">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock</label>
+                            <input type="number" name="stock" value="10" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Product Image</label>
+                            <input type="file" name="image" accept="image/*" class="form-input file-input">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description</label>
+                            <textarea name="description" class="form-input" rows="3"
+                                placeholder="Product description..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="featured" value="1"> Featured Product
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="is_custom" value="1"> Custom/Bespoke
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Product</button>
+                </form>
+            </div>
+
+            <!-- Products Table -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3>All Products (<%= products.length %>)</h3>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Featured</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% products.forEach(product=> { %>
+                                <tr>
+                                    <td>
+                                        <div class="table-img" style="background-image: url('<%= product.image %>')">
+                                            <div class="product-image-placeholder tiny"><i class="fas fa-image"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>
+                                            <%= product.name %>
+                                        </strong></td>
+                                    <td>
+                                        <%= product.category_name %>
+                                    </td>
+                                    <td>₹<%= product.price.toLocaleString() %>
+                                    </td>
+                                    <td><span class="<%= product.stock < 5 ? 'text-danger' : '' %>">
+                                            <%= product.stock %>
+                                        </span></td>
+                                    <td>
+                                        <%= product.featured ? '⭐' : '-' %>
+                                    </td>
+                                    <td class="action-cell">
+                                        <button class="btn btn-sm btn-outline"
+                                            onclick="toggleEdit('<%= product.id %>')"><i
+                                                class="fas fa-edit"></i></button>
+                                        <form action="/admin/products/delete/<%= product.id %>" method="POST"
+                                            style="display:inline" onsubmit="return confirm('Delete this product?')">
+                                            <button type="submit" class="btn btn-sm btn-danger"><i
+                                                    class="fas fa-trash"></i></button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <tr class="edit-row hidden" id="edit-<%= product.id %>">
+                                    <td colspan="7">
+                                        <form action="/admin/products/edit/<%= product.id %>" method="POST"
+                                            enctype="multipart/form-data" class="inline-edit-form">
+                                            <div class="form-grid admin-form">
+                                                <div class="form-group">
+                                                    <label>Name</label>
+                                                    <input type="text" name="name" value="<%= product.name %>" required
+                                                        class="form-input">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Category</label>
+                                                    <select name="category_id" class="form-input">
+                                                        <% categories.forEach(cat=> { %>
+                                                            <option value="<%= cat.id %>"
+                                                                <%=cat.id===product.category_id ? 'selected' : '' %>><%=
+                                                                    cat.name %>
+                                                            </option>
+                                                            <% }) %>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Price</label>
+                                                    <input type="number" name="price" value="<%= product.price %>"
+                                                        required class="form-input" step="0.01">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Compare Price</label>
+                                                    <input type="number" name="compare_price"
+                                                        value="<%= product.compare_price || '' %>" class="form-input"
+                                                        step="0.01">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Stock</label>
+                                                    <input type="number" name="stock" value="<%= product.stock %>"
+                                                        class="form-input">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>New Image</label>
+                                                    <input type="file" name="image" accept="image/*"
+                                                        class="form-input file-input">
+                                                </div>
+                                                <div class="form-group full-width">
+                                                    <label>Description</label>
+                                                    <textarea name="description" class="form-input"
+                                                        rows="2"><%= product.description %></textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="checkbox-label"><input type="checkbox" name="featured"
+                                                            value="1" <%=product.featured ? 'checked' : '' %>>
+                                                        Featured</label>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="checkbox-label"><input type="checkbox"
+                                                            name="is_custom" value="1" <%=product.is_custom ? 'checked'
+                                                            : '' %>> Custom</label>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary btn-sm"><i
+                                                    class="fas fa-save"></i> Save</button>
+                                            <button type="button" class="btn btn-ghost btn-sm"
+                                                onclick="toggleEdit('<%= product.id %>')">Cancel</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleEdit(id) {
+            document.getElementById('edit-' + id).classList.toggle('hidden');
+        }
+    </script>
